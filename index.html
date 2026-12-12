@@ -99,7 +99,7 @@ footer{border-top:1px solid #3a2f22;text-align:center;padding:34px 18px 90px;col
 
 <section id="carta">
 <h2>Carta</h2><div class="rule"></div>
-<div class="search"><input id="q" type="search" placeholder="Busca en la carta: postre, vino, vegetariano…" aria-label="Buscar en la carta"></div>
+<div class="search"></div>
 <div class="menu" id="menu">
 <div class="item" data-search="5 Twisted Tapas La tabla de la casa: cinco tapas de autor para compartir, normalmente suficiente para dos personas."><div><h3>5 Twisted Tapas</h3><p>La tabla de la casa: cinco tapas de autor para compartir, normalmente suficiente para dos personas.</p></div><div class="price">54 €</div></div>
 <div class="item" data-search="3 Twisted Tapas Tres tapas de la selección del chef, para una cena ligera o para abrir boca."><div><h3>3 Twisted Tapas</h3><p>Tres tapas de la selección del chef, para una cena ligera o para abrir boca.</p></div><div class="price">29 €</div></div>
@@ -142,6 +142,15 @@ footer{border-top:1px solid #3a2f22;text-align:center;padding:34px 18px 90px;col
 </div>
 </section>
 
+<section id="redes" style="text-align:center;padding:56px 20px 10px">
+<h2>Síguenos y descúbrenos</h2><div class="rule"></div>
+<p style="max-width:640px;margin:0 auto 22px;opacity:.88">Todo La Marmita en un solo sitio: nuestra carta, fotos, horario, ubicación y también nuestras redes y opiniones, para encontrarnos y seguirnos en un toque.</p>
+<p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<a class="btn btn-gold" href="https://www.facebook.com/lamarmitafuengirola" target="_blank" rel="noopener">Facebook</a>
+<a class="btn" href="https://www.tripadvisor.es/Restaurant_Review-g315915-d2295460-Reviews-La_Marmita-Fuengirola_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" style="border:1px solid #c9a45c;color:#e8d9b0;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">Tripadvisor · 4,9/5</a>
+</p>
+</section>
+
 <footer>La Marmita · Pje. Pedroza, 2 · 29640 Fuengirola · +34 722 71 23 00<br>Twisted Tapas · Cena de martes a sábado, 18:00–21:00</footer>
 
 <div class="bar"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Marmita+Pje.+Pedroza+2+29640+Fuengirola" target="_blank" rel="noopener">Cómo llegar</a><a href="#carta">Carta</a></div>
@@ -149,9 +158,6 @@ footer{border-top:1px solid #3a2f22;text-align:center;padding:34px 18px 90px;col
 <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><button id="lbclose" type="button">Cerrar ✕</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
 
 <script>
-var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
-var q=document.getElementById('q'),items=document.querySelectorAll('#menu .item'),nores=document.getElementById('nores');
-q.addEventListener('input',function(){var v=norm(q.value.trim()),n=0;items.forEach(function(it){var ok=!v||norm(it.getAttribute('data-search')).indexOf(v)>-1;it.style.display=ok?'flex':'none';if(ok)n++;});nores.style.display=n?'none':'block';});
 var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
 document.querySelectorAll('.gal figure').forEach(function(f){f.addEventListener('click',function(){lbimg.src=f.getAttribute('data-full');lbcap.textContent=f.getAttribute('data-cap');lb.classList.add('open');});});
 function closeLb(){lb.classList.remove('open');lbimg.src='';}
